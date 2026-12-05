@@ -140,7 +140,7 @@ export default function ScientificMacroCalc({ accentColor = '#3b82f6', lang = 'p
             }`}
             style={level === num ? { borderBottom: `2px solid ${accentColor}` } : {}}
           >
-            {t.level} {num}
+            {`${t.level} ${num}`}
           </button>
         ))}
       </div>
@@ -180,10 +180,15 @@ export default function ScientificMacroCalc({ accentColor = '#3b82f6', lang = 'p
             </div>
             <div>
               <label className="block text-xs text-gray-400 mb-1">{t.gender}</label>
-              <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full bg-gray-800 border border-gray-700 rounded p-2 text-white outline-none">
-                <option value="male">{t.male}</option>
-                <option value="female">{t.female}</option>
-              </select>
+              <div className="relative">
+                <select value={gender} onChange={(e) => setGender(e.target.value)} className="w-full appearance-none bg-gray-800 border border-gray-700 rounded p-2 pr-8 text-white outline-none">
+                  <option value="male">{t.male}</option>
+                  <option value="female">{t.female}</option>
+                </select>
+                <svg className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+                </svg>
+              </div>
             </div>
           </div>
         )}
@@ -191,12 +196,17 @@ export default function ScientificMacroCalc({ accentColor = '#3b82f6', lang = 'p
         {level !== 3 && (
           <div className="border-t border-gray-800 pt-4">
             <label className="block text-xs text-gray-400 mb-1">{t.activityLabel}</label>
-            <select value={activity} onChange={(e) => setActivity(e.target.value)} className="w-full bg-gray-800 border border-gray-700 rounded p-2 text-white outline-none">
-              <option value="sedentary">{t.actSedentary}</option>
-              <option value="light">{t.actLight}</option>
-              <option value="moderate">{t.actModerate}</option>
-              <option value="high">{t.actHigh}</option>
-            </select>
+            <div className="relative">
+              <select value={activity} onChange={(e) => setActivity(e.target.value)} className="w-full appearance-none bg-gray-800 border border-gray-700 rounded p-2 pr-8 text-white outline-none">
+                <option value="sedentary">{t.actSedentary}</option>
+                <option value="light">{t.actLight}</option>
+                <option value="moderate">{t.actModerate}</option>
+                <option value="high">{t.actHigh}</option>
+              </select>
+              <svg className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+                </svg>
+            </div>
           </div>
         )}
 

@@ -30,8 +30,11 @@ The first step is figuring out the energy cost required to keep you alive at abs
 If you only have basic data (weight, height, and age), this is the safest *fallback* equation. Developed in the 90s, it corrects the distortions found in older formulas.
 
 > **For Men:**
+>
 > $$BMR=(10\times{Weight_{kg}})+(6.25\times{Height_{cm}})-(5\times{Age})+5$$
+>
 > **For Women:**
+>
 > $$BMR=(10\times{Weight_{kg}})+(6.25\times{Height_{cm}})-(5\times{Age})-161$$
 
 It's a solid starting point, but it fails heavily by assuming that every user has an average body composition.
@@ -87,7 +90,8 @@ function calculateAdvancedTDEE(data: UserData): number {
         const cunninghamBMR = 500 + (22 * leanBodyMass);
         
         // Calculating the moving parts of the TDEE
-        const TEF = (cunninghamBMR + data.caloriesFromTraining + data.neatCalories) * 0.1; 
+        const TEF =
+            (cunninghamBMR + data.caloriesFromTraining + data.neatCalories) * 0.1; 
         
         return cunninghamBMR + data.neatCalories + data.caloriesFromTraining + TEF;
     }
