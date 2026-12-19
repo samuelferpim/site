@@ -2,8 +2,6 @@
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
-import  SpeedInsights from "@vercel/speed-insights/astro"
-import Analytics from '@vercel/analytics/astro'
 
 import "../styles/fonts.css";
 
@@ -171,8 +169,6 @@ const bannerOffset =
 				</script>
 			</>
 		)}
-		<SpeedInsights />
-		<Analytics />
 
 	<meta name="description" content={description || pageTitle}>
 	<link rel="canonical" href={Astro.url.href} />
