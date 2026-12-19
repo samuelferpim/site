@@ -30,8 +30,11 @@ O primeiro passo é descobrir o custo energético para manter você vivo em abso
 Se você só tem dados básicos (peso, altura e idade), esta é a equação *fallback* mais segura. Desenvolvida nos anos 90, ela corrige distorções de fórmulas mais antigas.
 
 > **Para Homens:**
+>
 > $$TMB=(10\times{Peso_{kg}})+(6.25\times{Altura_{cm}})-(5\times{Idade})+5$$
+>
 > **Para Mulheres:**
+>
 > $$TMB=(10\times{Peso_{kg}})+(6.25\times{Altura_{cm}})-(5\times{Idade})-161$$
 
 É um bom começo, mas falha gravemente ao assumir que todo usuário tem uma composição corporal média.
@@ -87,7 +90,8 @@ function calculateAdvancedTDEE(data: UserData): number {
         const cunninghamBMR = 500 + (22 * leanBodyMass);
         
         // Calculando as peças móveis do GET
-        const TEF = (cunninghamBMR + data.caloriesFromTraining + data.neatCalories) * 0.1; 
+        const TEF =
+            (cunninghamBMR + data.caloriesFromTraining + data.neatCalories) * 0.1; 
         
         return cunninghamBMR + data.neatCalories + data.caloriesFromTraining + TEF;
     }
