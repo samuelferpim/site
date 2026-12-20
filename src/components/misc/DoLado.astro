@@ -1,0 +1,17 @@
+---
+// Nome do produto com a cara da marca: Arial, negrito e o verde do do lado.
+// No tema escuro usa o verde claro da marca, para manter o contraste.
+---
+<span class="do-lado">do lado</span>
+
+<style>
+	.do-lado {
+		font-family: Arial, Helvetica, sans-serif;
+		font-weight: 700;
+		color: #2f7a3a;
+		white-space: nowrap;
+	}
+	:global(.dark) .do-lado {
+		color: #7cc487;
+	}
+</style>
